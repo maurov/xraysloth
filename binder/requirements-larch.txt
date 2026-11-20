@@ -23,7 +23,7 @@ numexpr >= 2.8.7
 tabulate
 mp_api
 darkdetect
-crystal-toolkit == 2025.7.31
+#crystal-toolkit == 2025.7.31  #: not compatible with jupyterlab 4
 #xraylarch           #: -> from source (below)
 git+https://github.com/xraypy/xraylarch.git
 git+https://github.com/xraypy/larixite.git

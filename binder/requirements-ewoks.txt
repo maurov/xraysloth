@@ -4,6 +4,6 @@
 orange3
 orange-canvas-core
 orange-widget-base
-ewoks[orange,dask,ppf,test]
+ewoks[orange,dask,ppf]  #: no [test]: it pulls pyqt5
 est[full]
 blissdata

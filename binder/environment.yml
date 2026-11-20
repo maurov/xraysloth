@@ -1,23 +1,27 @@
 # -*- coding: utf-8 -*-
 # Conda environment configuration for: https://github.com/maurov/xraysloth
-# Target: *FULL* environment
+# Target: *FULL* environment, the main development environment for X-ray spectroscopy
+#         (each project keeps its own minimal environment, used in production)
 #
 ## Specs
 # - compatible with Binderhub at mybinder.org
 # - compatible with Jupyterhub at jupyter-slurm.esrf.fr
 ## Included libs
 # - Larch      (+ Wx)
-# - SILX/PyMca (+ PyQt)
+# - SILX/PyMca (+ Qt via PyQt6 *only*: no PyQt5/PySide6 in the env)
 # - Jupyter    (+ plotly)
 # - Nexus
-# - Dev tools (Visual Studio Code friendly)
+# - Dev tools (Visual Studio Code friendly, git/gh/glab CLIs)
 # NOTE: first install packages in apt.txt
 # Usage: mamba/conda env create -f environment.yml
+# NOT INCLUDED (install on demand): torch/keras, bliss, dioptas, pyepics,
+#   EstraPy (requires python >= 3.13), crystal-toolkit (no jupyterlab 4 support),
+#   black/flake8/isort (ruff used instead)
 # OLD/DEPRECATED (-> to move elsewhere)
 # - OASYS
 # - GL/CL
 # - XRT
-name: sloth2507
+name: sloth262
 channels:
     - conda-forge
     - nodefaults
@@ -27,9 +31,9 @@ dependencies:
     - cython
     - nodejs >= 18
     - pandoc
-    - numpy >= 2
-    - scipy >= 1.12
-    - matplotlib >= 3.8
+    - numpy >= 2.3
+    - scipy >= 1.17
+    - matplotlib-base >= 3.10  #: full matplotlib pulls pyside6
     - bokeh
     - plotly
     - scikit-learn >= 1.1.1
@@ -39,12 +43,20 @@ dependencies:
     #- tomopy  #: not used yet (not compatible with numpy >2)
     - opencv
     - sqlalchemy >= 2
-    - pandas >= 1
-    - h5py >= 3.5
-    - wxpython >= 4.2  #: still not working with pip!
-    - pyqt >= 5.9
-    - pyqtwebengine
-    - qtconsole
+    - pandas >= 2
+    - polars
+    - h5py >= 3.13
+    - hdf5plugin >= 7
+    - zarr >= 3.1
+    - fsspec
+    - fabio
+    - pyfai-base  #: full pyfai pulls pyqt5
+    - wxpython >= 4.3  #: still not working with pip! (conflicts with conda pyqt5 via sip)
+    #: Qt: PyQt6 only (no QtWebEngine on conda-forge); use *-base packages,
+    #: the full conda-forge silx/pyfai/qtconsole/matplotlib pull pyqt5/pyside6
+    - pyqt6 >= 6.8
+    - pyqtgraph
+    - qtconsole-base  #: no Qt binding dependency (qtpy)
     - psutil
     - requests
     - psycopg2-binary
@@ -57,12 +69,25 @@ dependencies:
     - mendeleev
     - pymatgen >= 2024.10.22
     - pillow >= 9.4.0
+    #: structures / chemistry
+    - spglib
+    - ase
+    - gemmi
+    - rdkit
+    - tblite-python
     - pycifrw
     - xraylib
-    - silx ~= 2.2
-    - pymca ~= 5.9
+    - silx-base >= 3.0  #: xraylarch; silx without pyqt5
+    - pymca >= 5.9.7
     - py3dmol
     - flask
+    - pydantic >= 2
+    - pyyaml
+    - ruamel.yaml
+    # CLI tools
+    - git
+    - gh  #: GitHub CLI
+    - glab  #: GitLab CLI
     # EXTRA / OPTIONAL / DEPRECATED
     #- nglview  #: using py3Dmol
     #- esrf-bcu::ptpython >= 3.0.16
@@ -84,6 +109,7 @@ dependencies:
         #- -r requirements-oasys.txt  #: SHADOW & OASYS
         - -r requirements-larch.txt  #: Larch
         - -r requirements-ewoks.txt  #: Ewoks & Orange
+        - -r requirements-projects.txt  #: other X-ray spectroscopy packages
         #- -e git+https://github.com/maurov/xraysloth.git  #: Sloth dev mode
         #- -e ../  #: Sloth dev mode (local)
 

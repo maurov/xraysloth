@@ -16,6 +16,9 @@ ruff  #: linter + formatter (+ notebooks), replaces black, flake8 and isort
 mypy  #: static type checker, used in the pre-commit hook (pydantic plugin)
 pyright  #: strict type checker from the CLI, same engine as VS Code Pylance ([tool.pyright])
 scipy-stubs  #: type hints for scipy (numpy already ships its own)
+pandas-stubs  #: type hints for pandas
+types-PyYAML  #: type hints for PyYAML
+types-requests  #: type hints for requests
 #</code quality>
 
 #<testing>
@@ -23,6 +26,7 @@ pytest  #: test runner
 pytest-cov  #: coverage reports from pytest (`--cov`)
 pytest-xdist  #: run tests in parallel (`pytest -n auto`)
 pytest-xvfb; platform_system=="Linux"  #: virtual display for headless wx/Qt GUI tests
+pytest-qt  #: Qt GUI tests
 hypothesis  #: property-based tests (random inputs, e.g. old vs vectorized code equivalence)
 coverage  #: for test coverage in run_test.py
 #</testing>
