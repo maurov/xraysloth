@@ -1,38 +1,55 @@
 Sloth: slowly evolving utilities for x-ray spectroscopy
 =======================================================
 
-Sloth is a collection of Python scripts, examples of workflows and documentation
-that may result useful in the field of **x-ray instrumentation, optics and
-spectroscopy**. The project aims providing a dedicated Python environment
-(called `sloth`) for scientists working on X-ray spectroscopy beamlines. It
-should help with the tasks of data reduction/analysis and simulation for X-ray
-Absorption Spectroscopy (XAS, XANES/EXAFS, HERFD-\*), X-ray emission spectroscopy
-(XES) and Resonant Inelastic X-ray Scattering (RIXS) techniques.
+.. note::
 
-Sloth is lazy by nature and tries reusing as much as possible the existing
-open-source libraries of the Python ecosystem. It results in a large number of
-dependecies. Nevertheless, apart few very basic libraries that are mandatory,
-many other are used randomly in specific modules and you may discover them only
-by usage, so I strongly encourage to read the code and the documentation.
+   **Sloth is currently an archive of ideas and old projects.** Most of the code
+   developed here over the years has since moved to other projects, where it is
+   maintained. Nowadays sloth is mainly a **development environment** for such
+   projects.
 
-Sloth is designed as a **Python environment running on a Linux-like
-(virtual)machine** (see Installation in the documentation for a full
-description). On top of this, there is a basic library and some rudimentary
-not-yet-finished GUIs. The structure of the code or the API is changing rapidily
-and *backward compatibility is not guarenteed*. Thus, the library performs as a
-partial random snapshot of daily work/research and still-to-implement ideas
-(mainly due to lack of time). Feel free to use/hack it and do not hesitate to
-drop me a line if you find any script useful. Furthermore, I appreciate if bugs,
-enhancements or comments  could be reported directly in `Github Issues
-<https://github.com/maurov/xraysloth/issues>`_
+Sloth started as a collection of Python scripts, examples of workflows and
+documentation for **x-ray instrumentation, optics and spectroscopy**: data
+reduction/analysis and simulation for X-ray Absorption Spectroscopy (XAS,
+XANES/EXAFS, HERFD-\*), X-ray Emission Spectroscopy (XES) and Resonant Inelastic
+X-ray Scattering (RIXS), plus raytracing of crystal analyzer spectrometers in
+Rowland circle geometry.
 
-This project works in close collaboration with `Larch
-<https://github.com/xraypy/xraylarch>`_ and the goal is to transfer stable
-portions of the code there. It means that **it is recommended to use Larch in
-production environments**.
+Today the repository is used for:
 
-Finally, I recommend visiting the `Sloth appreciation society
+- the **main development environment for X-ray spectroscopy** (``sloth262``),
+  managed with `pixi <https://pixi.sh>`_ (``pixi.toml``) and also available on
+  BinderHub;
+- a small library of functions still used for X-ray emission spectrometer
+  alignment (crystals/Bragg angles, X-ray lines, Rowland circle geometry, peak
+  fitting);
+- keeping the old work on raytracing spectrometers.
+
+The main public projects that received the code from sloth are:
+
+- `Larch <https://github.com/xraypy/xraylarch>`_: XAS data analysis (I/O, math,
+  RIXS), **recommended for production**;
+- `Larixite <https://github.com/xraypy/larixite>`_: crystal structures and
+  clusters for XAS calculations.
+
+Multiple not-yet-public projects are under heavy development and will be
+presented later on.
+
+Backward compatibility is *not guaranteed*. Bugs, enhancements or comments can be
+reported in `Github Issues <https://github.com/maurov/xraysloth/issues>`_.
+
+I recommend visiting the `Sloth appreciation society
 <http://www.slothville.com/>`_ and I acknowledge them for inspiring the logo.
+
+Development environment
+-----------------------
+
+Install `pixi <https://pixi.sh>`__, clone this repository next to the local
+checkouts of xraylarch, larixite and famewoks, then run in the repository::
+
+    pixi install       # create/update the environment from pixi.lock
+    pixi run check     # check the environment
+    pixi shell         # activate it
 
 Resources
 ---------
