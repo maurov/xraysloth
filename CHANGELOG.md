@@ -31,6 +31,8 @@ stays installable.
     export-binder`) for BinderHub.
   - Tasks `pixi run check|devstack-local|export-binder|kernel|lint|test|dist`
     (`binder/pixi_env.py`).
+  - CI (GitHub Actions) uses pixi: environments `test-py312`, `test-py313` and
+    `test-py314` with the sloth library alone (`pixi run -e test-py3XX test-lib`).
   - README: sloth described as an archive of ideas and old projects moved to
     xraylarch and larixite, and as a development environment.
 

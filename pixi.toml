@@ -257,9 +257,41 @@ xraylarch = { git = "https://github.com/xraypy/xraylarch.git" }
 larixite = { git = "https://github.com/xraypy/larixite.git" }
 famewoks = { git = "https://gitlab.esrf.fr/F-CRG/fames/famewoks.git" }
 
+# ---------------------------------------------------------------------------------------
+# the sloth library alone (CI): minimal conda stack, sloth editable with its PyPI deps
+# ---------------------------------------------------------------------------------------
+[feature.lib.dependencies]
+numpy = ">=2"
+scipy = "*"
+matplotlib-base = "*"
+h5py = "*"
+silx-base = "*"  #: silx without Qt bindings
+pyfai-base = "*"  #: pyfai without Qt bindings
+pymca = "*"
+pytest = "*"
+pytest-cov = "*"
+
+[feature.lib.pypi-dependencies]
+sloth = { path = ".", editable = true }
+
+[feature.lib.tasks]
+test-lib = { cmd = "python -m pytest sloth/test", description = "Run sloth tests (library envs test-py3XX)" }
+
+[feature.py312.dependencies]
+python = "3.12.*"
+
+[feature.py313.dependencies]
+python = "3.13.*"
+
+[feature.py314.dependencies]
+python = "3.14.*"
+
 [environments]
 default = ["devstack"]
 binder = ["git"]
+test-py312 = { features = ["lib", "py312"], no-default-feature = true }
+test-py313 = { features = ["lib", "py313"], no-default-feature = true }
+test-py314 = { features = ["lib", "py314"], no-default-feature = true }
 
 # ---------------------------------------------------------------------------------------
 # tasks (run in the default env unless `-e` is given)

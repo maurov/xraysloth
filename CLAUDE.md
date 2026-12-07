@@ -144,6 +144,10 @@ Known remaining issues: 7 modules fail to import (`io.rixs_aps_gsecars`,
   - feature `git` — the same packages from git, for BinderHub.
   - environments: `default` = stack + `devstack` (the local sloth262), `binder` = stack +
     `git`.
+  - feature `lib` — the sloth library alone (minimal conda stack + sloth editable);
+    environments `test-py312|313|314` (`no-default-feature`) run `test-lib` in CI
+    (GitHub Actions, `setup-pixi` with `frozen: true`: `--locked` fails without the
+    sibling checkouts).
 - Private checkouts: `binder/devstack.local.txt` (gitignored, `-e ./path` relative to the
   parent of this repo, `DEVEL_ROOT`), installed by `pixi run devstack-local` with
   `pip install --no-deps -e` (some pin xraylarch/larixite to git refs that would replace
@@ -156,7 +160,7 @@ Known remaining issues: 7 modules fail to import (`io.rixs_aps_gsecars`,
 - Tasks: `pixi run check` (`pip check`, key imports, no PyQt5/PySide6, conda-only
   packages, CLI versions, hint when `gh`/`glab` are not logged in; authentication is
   never stored in the repo), `devstack-local`, `export-binder`, `kernel` (Jupyter kernel
-  `sloth262`), `lint`, `test`, `dist`.
+  `sloth262`), `lint`, `test`, `dist`; `test-lib` in the `test-py3XX` envs.
 
 ## Working conventions
 
