@@ -33,6 +33,8 @@ stays installable.
     (`binder/pixi_env.py`).
   - CI (GitHub Actions) uses pixi: environments `test-py312`, `test-py313` and
     `test-py314` with the sloth library alone (`pixi run -e test-py3XX test-lib`).
+  - Read the Docs builds the documentation in the pixi environment `docs`
+    (`pixi run -e docs docs-html`); installation page updated for pixi.
   - README: sloth described as an archive of ideas and old projects moved to
     xraylarch and larixite, and as a development environment.
 

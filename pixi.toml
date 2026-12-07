@@ -10,6 +10,8 @@
 #            path dependencies
 #   binder   the same stack with xraylarch/larixite/famewoks from git, exported to
 #            binder/environment.yml for BinderHub (`pixi run export-binder`)
+#   test-py312|313|314  the sloth library alone (CI): `pixi run -e test-py312 test-lib`
+#   docs     the documentation (Read the Docs): `pixi run -e docs docs-html [outdir]`
 #
 # Usage:
 #   pixi install                  create/update the env from pixi.lock
@@ -277,6 +279,21 @@ sloth = { path = ".", editable = true }
 [feature.lib.tasks]
 test-lib = { cmd = "python -m pytest sloth/test", description = "Run sloth tests (library envs test-py3XX)" }
 
+# ---------------------------------------------------------------------------------------
+# documentation (Read the Docs): with the `lib` feature, Sphinx and the extensions used
+# in docs/source/conf.py
+# ---------------------------------------------------------------------------------------
+[feature.docs.dependencies]
+sphinx = "*"
+sphinx-copybutton = "*"
+myst-parser = "*"
+pydata-sphinx-theme = "*"
+
+[feature.docs.tasks.docs-html]
+cmd = "sphinx-build -b html docs/source {{ outdir }}"
+args = [{ arg = "outdir", default = "docs/build/html" }]
+description = "Build the HTML documentation (env docs)"
+
 [feature.py312.dependencies]
 python = "3.12.*"
 
@@ -292,6 +309,7 @@ binder = ["git"]
 test-py312 = { features = ["lib", "py312"], no-default-feature = true }
 test-py313 = { features = ["lib", "py313"], no-default-feature = true }
 test-py314 = { features = ["lib", "py314"], no-default-feature = true }
+docs = { features = ["lib", "docs", "py312"], no-default-feature = true }
 
 # ---------------------------------------------------------------------------------------
 # tasks (run in the default env unless `-e` is given)

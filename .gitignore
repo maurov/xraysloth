@@ -85,3 +85,4 @@ binder/devstack.local.txt
 
 # pixi environments
 .pixi/
+docs/build/

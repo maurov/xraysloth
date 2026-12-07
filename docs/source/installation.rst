@@ -21,65 +21,47 @@ You can install a `sloth` kernel and use it directly on the ESRF cloud.
 
 .. note:: To get your experimental data accessible into the notebook, you should create a symbolic link in your home directory.
 
-Environment setup
-...................
+Library only
+............
 
-The following instructions will guide you to set-up a dedicated Python
-environment called `sloth` and install a minimal version of the library.
+The `sloth` library can be installed with pip (from a clone of the repository)::
 
-- We will work in `$HOME/local`::
+    git clone https://github.com/maurov/xraysloth.git
+    pip install ./xraysloth
 
-      cd; mkdir local; cd local
+Development environment
+.......................
 
-- First of all, install `Mambaforge <https://github.com/conda-forge/miniforge/#Mambaforge>`_ on your system. If you are on Linux, this can be done just by::
+The main development environment for X-ray spectroscopy (`sloth262`, Python
+3.12, conda-forge) is managed with `pixi <https://pixi.sh>`_ (``pixi.toml`` and
+``pixi.lock`` at the root of the repository).
 
-      wget https://github.com/conda-forge/miniforge/releases/latest/download/Mambaforge-Linux-x86_64.sh -O mambaforge.sh
-      bash mambaforge.sh -b -p $HOME/local/conda
+- Install pixi::
 
-- Open a shell with the Conda `base` environment activated. I refer to it as `(base)$` in the following::
+      curl -fsSL https://pixi.sh/install.sh | bash
 
-      $ source $HOME/local/conda/bin/activate
+- Make sure the packages listed in ``binder/apt.txt`` are available in your
+  system (if you have root access, otherwise ignore this step)::
 
-- *[optional]* Update to the latest version of `mamba`, `conda`, `python` and `pip`::
+      grep -v '^#' binder/apt.txt | xargs sudo apt-get install -y
 
-      (base)$ mamba update -y mamba conda python pip
+- Clone this repository next to the local checkouts of xraylarch, larixite and
+  famewoks (installed in editable mode), then create and check the environment::
 
-- Install git (if not yet present in your environment)::
+      git clone https://github.com/maurov/xraysloth.git
+      cd xraysloth
+      pixi install
+      pixi run check
 
-      (base)$ mamba install -y git
+- Activate it with ``pixi shell``, or run single commands with ``pixi run ...``.
+  ``pixi run kernel`` registers the Jupyter kernel `sloth262`.
 
-- Clone the Sloth repository::
+- Other environments: ``test-py312``, ``test-py313``, ``test-py314`` (the
+  library alone, ``pixi run -e test-py312 test-lib``) and ``docs`` (this
+  documentation, ``pixi run -e docs docs-html``).
 
-      (base)$ git clone https://github.com/maurov/xraysloth.git
-      
-.. note:: if you are behind a proxy, you may need to configure git for it::
-
-      (base)$ git config --global http.proxy HOST:PORT
-
-- Make sure the packages listed in `binder/apt.txt` are available in your
-  system, otherwise install them (if you have root access, otherwise ignore
-  this step)::
-
-      $ grep -v '^#' apt.txt | xargs sudo apt-get install -y
-
-- Create `sloth` Conda environment::
-
-      (base)$ cd xraysloth/binder
-      (base)$ mamba env create -f environment.yml
-
-.. note:: This will install a relatively large number of libraries. If you want to keep a minimal environment and install only those librariers you want, you can manually create the `sloth` environment::
-
-      (base)$ mamba create -n sloth python==3.9 #install then the librariers you want with `mamba install ...`
-
-- Activate the environment::
-
-      (base)$ conda activate sloth
-
-- Run the `postBuild` script to complete install the Jupyter extensions::
-
-      (sloth)$ bash postBuild
-
-- Enjoy!
+- The same environment is available on BinderHub (``binder/environment.yml``,
+  generated from ``pixi.lock`` with ``pixi run export-binder``).
 
 Daily working environment
 .........................
@@ -91,18 +73,17 @@ Recommended IDEs are:
 
 - `Microsoft Visual Studio Code <https://code.visualstudio.com/>`_::
 
-      (sloth)$ wget https://go.microsoft.com/fwlink/?LinkID=760868
-      (sloth)$ dpkg -i <downloaded_file.deb>
+      $ wget https://go.microsoft.com/fwlink/?LinkID=760868
+      $ dpkg -i <downloaded_file.deb>
 
 .. note:: Under Windows install it the application the standard way and use the integrated WSL extension.
 
-- `Spyder <https://www.spyder-ide.org/>`_::
-
-      (sloth)$ conda install -y spyder
+- `Spyder <https://www.spyder-ide.org/>`_ (not in the environment, install it
+  on demand)
 
 - `Jupyter lab <https://jupyterlab.readthedocs.io/en/stable/#>`_::
 
-      (sloth)$ jupyter lab
+      $ pixi run jupyter lab
 
 Notes requirements
 ..................

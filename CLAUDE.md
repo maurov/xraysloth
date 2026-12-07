@@ -148,6 +148,9 @@ Known remaining issues: 7 modules fail to import (`io.rixs_aps_gsecars`,
     environments `test-py312|313|314` (`no-default-feature`) run `test-lib` in CI
     (GitHub Actions, `setup-pixi` with `frozen: true`: `--locked` fails without the
     sibling checkouts).
+  - feature `docs` — Sphinx + extensions of `docs/source/conf.py`; environment `docs`
+    (`lib` + `docs`), task `docs-html [outdir]`. Read the Docs installs pixi in
+    `create_environment` and builds with `--frozen` (`.readthedocs.yaml`).
 - Private checkouts: `binder/devstack.local.txt` (gitignored, `-e ./path` relative to the
   parent of this repo, `DEVEL_ROOT`), installed by `pixi run devstack-local` with
   `pip install --no-deps -e` (some pin xraylarch/larixite to git refs that would replace
