@@ -1,9 +1,0 @@
-# -*- coding: utf-8 -*-
-# pip requirements file for building sloth environment
-# EWOKS
-orange3
-orange-canvas-core
-orange-widget-base
-ewoks[orange,dask,ppf]  #: no [test]: it pulls pyqt5
-est[full]
-blissdata

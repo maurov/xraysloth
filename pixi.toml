@@ -1,0 +1,274 @@
+# Pixi workspace: the main development environment for X-ray spectroscopy (sloth262)
+# https://github.com/maurov/xraysloth
+#
+# A superset used for development: each project keeps its own minimal environment,
+# which is the one used in production.
+#
+# Environments:
+#   default  local development env (sloth262): the full stack + the public local
+#            checkouts (../xraylarch, ../larixite, ../famewoks, this repo) as editable
+#            path dependencies
+#   binder   the same stack with xraylarch/larixite/famewoks from git, exported to
+#            binder/environment.yml for BinderHub (`pixi run export-binder`)
+#
+# Usage:
+#   pixi install                  create/update the env from pixi.lock
+#   pixi update                   re-solve (newest compatible versions) and update the lock
+#   pixi run devstack-local       editable private checkouts (binder/devstack.local.txt)
+#   pixi run check                checks (imports, Qt bindings, conda-only packages, CLIs)
+#   pixi run kernel               register the Jupyter kernel "sloth262"
+#   pixi shell                    activate the env
+# NOTE: system packages first: grep -v '^#' binder/apt.txt | xargs sudo apt-get install -y
+# NOT INCLUDED (install on demand): torch/keras, bliss, dioptas, pyepics,
+#   EstraPy (requires python >= 3.13), crystal-toolkit (no jupyterlab 4 support),
+#   black/flake8/isort (ruff used instead)
+
+[workspace]
+name = "sloth262"
+description = "Main development environment for X-ray spectroscopy"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+requires-pixi = ">=0.85"
+
+# ---------------------------------------------------------------------------------------
+# conda-forge packages
+# Qt: PyQt6 only (no QtWebEngine on conda-forge); use the *-base packages, the full
+# conda-forge silx/pyfai/qtconsole/matplotlib pull pyqt5/pyside6.
+# wxPython: conda-forge only (newest compatible), never PyPI: pixi resolves the PyPI
+# packages against the conda ones, so a conda package is never replaced from PyPI.
+# ---------------------------------------------------------------------------------------
+[dependencies]
+python = "3.12.*"
+pip = "*"  #: for `devstack-local` (pip install --no-deps -e)
+cython = "*"
+nodejs = ">=18"
+pandoc = "*"
+numpy = ">=2.3"
+scipy = ">=1.17"
+matplotlib-base = ">=3.10"  #: full matplotlib pulls pyside6
+bokeh = "*"
+plotly = "*"
+scikit-learn = ">=1.1.1"
+scikit-image = "*"
+mkl_fft = "*"
+opencv = "*"
+sqlalchemy = ">=2"
+pandas = ">=2,<3"  #: mendeleev requires <3
+polars = "*"
+h5py = ">=3.13"
+hdf5plugin = ">=7"
+zarr = ">=3.1"
+fsspec = "*"
+fabio = "*"
+pyfai-base = "*"  #: full pyfai pulls pyqt5
+wxpython = ">=4.3"  #: conda-forge only, never PyPI
+pyqt6 = ">=6.8"
+pyqtgraph = "*"
+qtconsole-base = "*"  #: no Qt binding dependency (qtpy)
+psutil = "*"
+requests = "*"
+psycopg2-binary = "*"
+numdifftools = ">=0.9.41"
+emcee = "*"
+pytools = "*"
+palettable = "*"
+openpyxl = "*"
+pint = "*"
+mendeleev = "*"
+pymatgen = ">=2024.10.22"
+pillow = ">=9.4.0"
+# structures / chemistry
+spglib = "*"
+ase = "*"
+gemmi = "*"
+rdkit = "*"
+tblite-python = "*"
+pycifrw = "*"
+silx-base = ">=3.0"  #: xraylarch; silx without pyqt5
+pymca = ">=5.9.7"
+py3dmol = "*"
+flask = "*"
+pydantic = ">=2"
+python-dateutil = ">=2.9,<3"  #: botocore (via mp-api) requires <3
+pyyaml = "*"
+"ruamel.yaml" = "*"
+# CLI tools
+git = "*"
+gh = "*"  #: GitHub CLI
+glab = "*"  #: GitLab CLI
+
+# ---------------------------------------------------------------------------------------
+# PyPI packages (installed by pixi with uv, resolved against the conda packages)
+# ---------------------------------------------------------------------------------------
+[pypi-dependencies]
+# <dev> build, code quality, testing, debugging, docs checking, rst language server
+build = "*"  #: PEP 517 build frontend, makes sdist and wheel
+twine = "*"  #: upload built distributions to PyPI
+pre-commit = "*"  #: runs ruff/mypy hooks on staged files at each `git commit`
+ruff = "*"  #: linter + formatter (+ notebooks), replaces black, flake8 and isort
+mypy = "*"  #: static type checker, used in the pre-commit hook (pydantic plugin)
+pyright = "*"  #: strict type checker from the CLI, same engine as VS Code Pylance
+scipy-stubs = "*"  #: type hints for scipy (numpy already ships its own)
+pandas-stubs = "*"
+types-pyyaml = "*"
+types-requests = "*"
+pytest = "*"
+pytest-cov = "*"  #: coverage reports from pytest (`--cov`)
+pytest-xdist = "*"  #: run tests in parallel (`pytest -n auto`)
+pytest-xvfb = "*"  #: virtual display for headless wx/Qt GUI tests
+pytest-qt = "*"  #: Qt GUI tests
+hypothesis = "*"  #: property-based tests
+coverage = "*"
+pdbpp = "*"  #: pdb++, a drop-in replacement for pdb
+doc8 = "*"  #: style checker for rst
+rstcheck = "*"  #: syntax checker for rst (also checks code blocks)
+lxml = "*"  #: kept from the previous setup, not imported by sloth code (to review)
+esbonio = "*"  #: rst/sphinx language server for the editor
+pygls = "*"
+lsprotocol = "*"
+cattrs = "*"
+pyspellchecker = "*"
+# <doc> building documentation
+sphinx = ">=5,<9"  #: some projects not yet compatible with sphinx 9
+docutils = "<0.22"  #: idem
+sphinx-tabs = "*"
+sphinx-toolbox = "*"
+sphinx-copybutton = "*"
+sphinx-rtd-theme = "*"
+sphinx-autodoc-typehints = "*"
+pydata-sphinx-theme = "*"
+myst-parser = "*"  #: to mix rst with md
+sphinxcontrib-napoleon = "*"
+sphinxcontrib-bibtex = "*"
+sphinxcontrib-argdoc = "*"
+jupyter-book = "*"
+numpydoc = "*"
+nbsphinx = "*"  #: for converting ipynb in documentation
+nbsphinx-link = "*"
+nbconvert = { version = "*", extras = ["webpdf"] }  #: Pyppeteer instead of Xetex for PDF
+sphinxcontrib-jquery = "*"
+sphinxcontrib-video = "*"
+sphinx-subfigure = "*"
+sphinx-design = "*"
+sphinx-gallery = ">=0.18"
+jupyter-sphinx = "*"
+schemdraw = "*"
+# <jupyter>
+jupyter-core = ">=5.0"
+jupyter-client = "*"
+jupyter-server = "*"
+jupyter-bokeh = ">=3.0.7"
+ipympl = ">=0.9.3"
+ipyvolume = ">=0.6.3"
+ipywidgets = ">=8.1.1"
+k3d = ">=2.16.0"
+ipython = ">=7.16.3"
+ipykernel = ">=5.2"
+ipytree = "*"
+jupyterlab = ">=4"
+jupyterlab-server = "*"
+jupyterlab-h5web = ">=8.0.0"
+batchspawner = "~=1.3.0"  #: custom Jupyter environment on JupyterHub + Slurm
+jupyterhub = "~=4.1.5"
+jupytext = "*"
+beautifulsoup4 = "*"
+widgetsnbextension = ">=3.5.0"
+notebook = ">=5.3"
+nbformat = "*"
+seaborn = "*"
+anywidget = "*"  #: plotly in jupyterlab
+kaleido = "*"  #: static image export for plotly
+ipywidgets-bokeh = "*"
+# <nexus>
+pyresttable = "*"
+spec2nexus = "*"
+nexusformat = "*"
+nexpy = "*"
+nyaml = "*"
+# <larch> dependencies (xraylarch/larixite/famewoks themselves: see the features below)
+lmfit = ">=1.3.4"
+peakutils = "*"
+asteval = ">=1.0.6"
+uncertainties = ">=3.2.1"
+pyshortcuts = ">=1.9.5"
+wxutils = ">=0.3.5"
+wxmplot = ">=2025.1.4"
+termcolor = "*"
+xraydb = ">=4.5.6"
+numexpr = ">=2.8.7"
+tabulate = "*"
+mp-api = "*"
+darkdetect = "*"
+# <ewoks> & Orange
+orange3 = "*"
+orange-canvas-core = "*"
+orange-widget-base = "*"
+ewoks = { version = "*", extras = ["orange", "dask", "ppf"] }  #: no [test]: it pulls pyqt5
+est = { version = "*", extras = ["full"] }
+blissdata = "*"
+# <projects> other packages for X-ray spectroscopy development
+pyicat-plus = "*"  #: ESRF data / ICAT
+esrf-pathlib = "*"
+sqlalchemy-utils = "*"  #: Larch / xraypy extras
+dill = "*"
+emmet-core = ">=0.84.9"
+sitka-spruce = "*"
+platformdirs = "*"
+xafsmass = ">=1.6.0"  #: ParSeq
+autopep8 = "*"
+distro = "*"
+colorama = "*"
+tqdm = "*"
+ewoksorange = { version = ">=5.0.1", extras = ["orange"] }  #: Orange / ewoks spectroscopy
+spectral = ">=0.22.3,!=0.23"
+serverfiles = ">=0.2"
+anyqt = ">=0.2.0"
+colorcet = "*"
+bottleneck = "*"
+pebble = "*"
+extranormal3 = ">=0.0.3"
+renishawwire = ">=0.1.16"
+agilent-format = ">=0.4.5"
+pysnom = ">=0.2.0"
+qtawesome = "*"  #: Qt GUIs
+imbalanced-learn = "*"  #: machine learning
+shap = "*"
+schedule = "*"  #: scheduling / reporting
+jinja2 = ">=3.1"
+python-docx = ">=1.2"
+chios = "*"  #: NeXus
+xraylib = "*"  #: PyPI wheel: the conda-forge build has no PyPI metadata, so it was installed twice
+
+# ---------------------------------------------------------------------------------------
+# public local checkouts, editable (relative to the parent directory of this repo)
+# private checkouts: binder/devstack.local.txt (gitignored), `pixi run devstack-local`
+# ---------------------------------------------------------------------------------------
+[feature.devstack.pypi-dependencies]
+larixite = { path = "../larixite", editable = true }
+xraylarch = { path = "../xraylarch", editable = true }
+famewoks = { path = "../famewoks", editable = true }
+sloth = { path = ".", editable = true }
+
+# ---------------------------------------------------------------------------------------
+# the same packages from git, for BinderHub (no local checkouts there)
+# ---------------------------------------------------------------------------------------
+[feature.git.pypi-dependencies]
+xraylarch = { git = "https://github.com/xraypy/xraylarch.git" }
+larixite = { git = "https://github.com/xraypy/larixite.git" }
+famewoks = { git = "https://gitlab.esrf.fr/F-CRG/fames/famewoks.git" }
+
+[environments]
+default = ["devstack"]
+binder = ["git"]
+
+# ---------------------------------------------------------------------------------------
+# tasks (run in the default env unless `-e` is given)
+# ---------------------------------------------------------------------------------------
+[tasks]
+devstack-local = { cmd = "python binder/pixi_env.py devstack-local", description = "Install the private checkouts of binder/devstack.local.txt (editable, --no-deps)" }
+check = { cmd = "python binder/pixi_env.py check", description = "Check the env: imports, Qt bindings, conda-only packages, CLI tools" }
+kernel = { cmd = "python -m ipykernel install --user --name sloth262 --display-name 'Python (sloth262)'", description = "Register the Jupyter kernel sloth262" }
+export-binder = { cmd = "python binder/pixi_env.py export-binder", description = "Write binder/environment.yml from the binder env" }
+lint = { cmd = "ruff check sloth", description = "Lint sloth" }
+test = { cmd = "python -m pytest sloth/test", description = "Run sloth tests" }
+dist = { cmd = "rm -rf dist && python -m build && twine check dist/*", description = "Build sdist/wheel and check them" }

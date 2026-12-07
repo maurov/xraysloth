@@ -14,8 +14,8 @@ inputs) and **famewoks** (BM16/BM30 workflows, BLISS → Larch), plus some priva
 
 Nowadays sloth is used for:
 
-1. creating the personal Python development environment (`binder/environment.yml`,
-   env name `sloth2507`, plus `binder/requirements-*.txt`);
+1. creating the personal Python development environment (`binder/`, env `sloth262`),
+   see "Development environment" below;
 2. a few functions imported by beamline notebooks for BM16 (spectrometer alignment);
 3. keeping the old work on raytracing spectrometers in Rowland circle geometry.
 
@@ -62,12 +62,11 @@ Goal: split sloth into three clearly separated things:
 
 ```
 xraysloth/
+├── pixi.toml, pixi.lock    # the dev environment sloth262 (done 2026-12-07, see below)
 ├── binder/                 # stays here for BinderHub (repo2docker)
-│   ├── environment.yml     # + apt.txt, postBuild (BinderHub)
-│   ├── requirements-*.txt  # larch, jupyter, nexus, ewoks, doc, dev (oasys/xrt → archive?)
-│   ├── devstack.txt        # -e ../xraylarch -e ../larixite -e ../famewoks -e ..
-│   └── make_env.sh         # create/update env, pip install -e devstack.txt
-│                           # (+ devstack.local.txt if present, gitignored)
+│   ├── environment.yml     # generated from pixi.lock; + apt.txt, postBuild (BinderHub)
+│   ├── pixi_env.py         # pixi tasks: check, devstack-local, export-binder
+│   └── requirements-{oasys,xrt}.txt  # not in the env (raytracing → archive?)
 ├── src/sloth/
 │   ├── __init__.py         # version only (drop NullClass, __pkgs__)
 │   ├── crystals.py         # ← utils/bragg
@@ -86,10 +85,8 @@ xraysloth/
 ### Migration steps
 
 1. Tag current state `v25.1-legacy` (archived notebooks pin to it).
-2. Reorganize `binder/` in place (do not rename it: BinderHub needs it): add `devstack.txt`
-   + `make_env.sh`, clean up the requirements files. (Independent of the rest.)
-   BinderHub builds see only this repo, so `devstack.txt` is for local env creation;
-   `make_env.sh` also reads the gitignored `binder/devstack.local.txt` when present.
+2. ~~Reorganize `binder/` in place~~ — done 2026-11-20, moved to pixi 2026-12-07, see
+   "Development environment".
 3. Restructure to `src/` layout with the kept modules; remove PyQt4/xraylib/PyMca
    dependencies from them; add real tests.
 4. Add compatibility shims for one release (`sloth.io.datasource_spech5`,
@@ -102,8 +99,8 @@ xraysloth/
 ### Open decisions (ask Mauro before starting)
 
 1. Raytracing: archive in-repo (recommended), legacy tag only, or port to shadow4 as its own project?
-2. Environment scope: one superset env with all side projects editable, or a base that
-   per-project envs (e.g. `famewoks262`) extend?
+2. ~~Environment scope~~ — decided 2026-11-20: one main dev env (this one) + a minimal
+   env per project (the production env), see "Development environment".
 3. Upstream `fit_splitpvoigt` and Bragg/crystal math to xraylarch instead of keeping them?
 4. Keep the name `sloth` for the library, or rename it (e.g. `rowland`, `bm16spectro`) and
    keep "sloth" for the environment?
@@ -119,8 +116,51 @@ Known remaining issues: 7 modules fail to import (`io.rixs_aps_gsecars`,
 `utils.ipylarch`, `utils.jupyter`); the test suite is a single version test;
 `sloth/examples` is a symlink to `examples/`.
 
+## Development environment (agreed 2026-11-20, moved to pixi 2026-12-07)
+
+- `pixi.toml` (repo root) holds the **main development environment for X-ray
+  spectroscopy**, workspace/env name `sloth262` (Python 3.12, conda-forge only,
+  `linux-64`). It is a superset used for development. `pixi.lock` is committed.
+- Each project keeps its **own minimal environment**, which is the one used in production;
+  the main env does not replace or extend them.
+- Tracked files must not list the side projects: describe packages by purpose, not by
+  which project uses them.
+- **pixi is the only environment manager** (no mamba/conda commands, no `make_env.sh`).
+  Scope: environment only; sloth itself is still built with setuptools.
+- Manifest layout:
+  - `[dependencies]` — conda-forge packages: numeric stack, Qt via **PyQt6 only** (use the
+    `*-base` packages: silx-base, pyfai-base, qtconsole-base, matplotlib-base, so that no
+    PyQt5/PySide6 gets in), wxPython, and the CLIs `git`, `gh` (GitHub), `glab` (GitLab).
+  - `[pypi-dependencies]` — PyPI packages grouped by purpose (dev, doc, jupyter, nexus,
+    larch, ewoks, projects). pixi resolves them against the conda packages, so a conda
+    package is never replaced from PyPI. A conda package without PyPI metadata gets
+    installed twice when a PyPI package requires it: take it from PyPI only (xraylib).
+  - **wxPython: the newest compatible build from conda-forge, never from PyPI.**
+    `pixi update` takes the newest compatible build; `pixi run check` fails if it comes
+    from PyPI and warns when a newer conda-forge version is not installable (e.g. wxpython
+    and pyqt6 need the same `sip` minor).
+  - feature `devstack` — public local checkouts (`../xraylarch`, `../larixite`,
+    `../famewoks`, this repo) as editable path dependencies (with their dependencies).
+  - feature `git` — the same packages from git, for BinderHub.
+  - environments: `default` = stack + `devstack` (the local sloth262), `binder` = stack +
+    `git`.
+- Private checkouts: `binder/devstack.local.txt` (gitignored, `-e ./path` relative to the
+  parent of this repo, `DEVEL_ROOT`), installed by `pixi run devstack-local` with
+  `pip install --no-deps -e` (some pin xraylarch/larixite to git refs that would replace
+  the checkouts; their dependencies must be in the manifest). pixi keeps them on
+  `pixi install`/`update` (checked 2026-12-07); rerun after `pixi clean`.
+- BinderHub: `binder/environment.yml` is **generated** (`pixi run export-binder`, frozen
+  from the `binder` env of `pixi.lock`, git refs rewritten to `@<sha>`, plus
+  `--only-binary=wxPython` in the pip section): regenerate and commit it after each
+  `pixi update`; never edit it by hand.
+- Tasks: `pixi run check` (`pip check`, key imports, no PyQt5/PySide6, conda-only
+  packages, CLI versions, hint when `gh`/`glab` are not logged in; authentication is
+  never stored in the repo), `devstack-local`, `export-binder`, `kernel` (Jupyter kernel
+  `sloth262`), `lint`, `test`, `dist`.
+
 ## Working conventions
 
-- Dev env: `~/local/miniforge/envs/sloth2507` (Python 3.12).
-- Checks: `ruff check sloth`, `python -m pytest sloth/test`, `python -m build` + `twine check`.
+- Dev env: `.pixi/envs/default` (sloth262, Python 3.12): `pixi install`, then
+  `pixi run devstack-local`; run tools with `pixi run ...` or in `pixi shell`.
+- Checks: `pixi run lint`, `pixi run test`, `pixi run dist` (build + `twine check`).
 - Do not commit unless asked (see global instructions).
