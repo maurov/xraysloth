@@ -80,7 +80,7 @@ copyright = u'2014--%s, Mauro Rovezzi' % datetime.now().year
 # built documents.
 #
 # The short X.Y version.
-version = sloth.__version__[:3]
+version = ".".join(sloth.__version__.split(".")[:2])
 # The full version, including alpha/beta/rc tags.
 release = sloth.__version__
 

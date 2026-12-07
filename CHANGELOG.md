@@ -2,7 +2,41 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+The format is based on [Keep a
+Changelog](https://keepachangelog.com/en/1.1.0/).
+
+Since 26.2, the versioning scheme followed is `YY.MAJOR.MINOR`:
+
+- `YY`: year of release
+- `MAJOR`: major feature (= change in API)
+- `MINOR`: minor feature (= bug fixes, minor changes not affecting the API, backward
+  compatible)
+
+Earlier versions: `0.x`, then `25.1.0`.
+
+## [26.2.0] - unreleased
+
+Development version `26.2.0.dev0`. Sloth is now mainly an archive of old projects
+and the main development environment for X-ray spectroscopy; the `sloth` library
+stays installable.
+
+### Changed
+  - Versioning scheme `YY.MAJOR.MINOR` (from `25.1.0`).
+  - The development environment `sloth262` (Python 3.12, conda-forge) is managed
+    with [pixi](https://pixi.sh): `pixi.toml` and `pixi.lock` at the repository
+    root replace mamba, `binder/make_env.sh` and the `binder/requirements-*.txt`
+    files. Environments: `default` (local, with editable checkouts of xraylarch,
+    larixite and famewoks) and `binder` (the same packages from git).
+  - `binder/environment.yml` is generated from `pixi.lock` (`pixi run
+    export-binder`) for BinderHub.
+  - Tasks `pixi run check|devstack-local|export-binder|kernel|lint|test|dist`
+    (`binder/pixi_env.py`).
+  - README: sloth described as an archive of ideas and old projects moved to
+    xraylarch and larixite, and as a development environment.
+
+### Removed
+  - `binder/make_env.sh`, `binder/devstack.txt` and
+    `binder/requirements-{dev,doc,jupyter,nexus,larch,ewoks,projects,mamba-only}.txt`.
 
 ## [0.4.0 - unrelased]
 

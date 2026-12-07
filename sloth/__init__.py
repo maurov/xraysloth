@@ -12,7 +12,7 @@ Naming
 import os
 
 __author__ = "Mauro Rovezzi"
-__version__ = "25.1.0"
+__version__ = "26.2.0.dev0"  #: YY.MAJOR.MINOR (see CHANGELOG.md)
 
 _libDir = os.path.dirname(os.path.realpath(__file__))
 _resourcesPath = os.path.join(_libDir, "resources")

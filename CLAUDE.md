@@ -163,4 +163,6 @@ Known remaining issues: 7 modules fail to import (`io.rixs_aps_gsecars`,
 - Dev env: `.pixi/envs/default` (sloth262, Python 3.12): `pixi install`, then
   `pixi run devstack-local`; run tools with `pixi run ...` or in `pixi shell`.
 - Checks: `pixi run lint`, `pixi run test`, `pixi run dist` (build + `twine check`).
+- Versioning `YY.MAJOR.MINOR` (since 26.2; version in `sloth/__init__.py`, current
+  `26.2.0.dev0`); every change goes in `CHANGELOG.md`. The library stays installable.
 - Do not commit unless asked (see global instructions).
