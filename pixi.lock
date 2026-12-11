@@ -11354,22 +11354,30 @@ packages:
   - esrf-pathlib
   - palettable
   - pydantic>=1.8.2
+  - ruamel-yaml
   - pytest ; extra == 'test'
   - famewoks[test] ; extra == 'dev'
   - build ; extra == 'dev'
   - twine ; extra == 'dev'
+  - pre-commit ; extra == 'dev'
   - ruff ; extra == 'dev'
+  - mypy ; extra == 'dev'
+  - pyright ; extra == 'dev'
+  - pandas-stubs ; extra == 'dev'
+  - pytest-cov ; extra == 'dev'
+  - pytest-xdist ; extra == 'dev'
+  - hypothesis ; extra == 'dev'
   - ipympl ; extra == 'doc'
   - ipykernel ; extra == 'doc'
   - nbsphinx ; extra == 'doc'
   - nbsphinx-link>=0.4 ; extra == 'doc'
-  - sphinx ; extra == 'doc'
+  - sphinx<9.0.0 ; extra == 'doc'
   - sphinx-copybutton ; extra == 'doc'
   - pydata-sphinx-theme ; extra == 'doc'
   - myst-parser ; extra == 'doc'
-  - docutils<0.23 ; extra == 'doc'
+  - docutils<0.22 ; extra == 'doc'
   - famewoks[dev,doc] ; extra == 'all'
-  requires_python: '>=3.10'
+  requires_python: '>=3.11'
 - pypi: ../larixite
   name: larixite
   requires_dist:
