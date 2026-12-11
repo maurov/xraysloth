@@ -98,6 +98,7 @@ pyyaml = "*"
 git = "*"
 gh = "*"  #: GitHub CLI
 glab = "*"  #: GitLab CLI
+latex2mathml = ">=3.77.0,<4"
 
 # ---------------------------------------------------------------------------------------
 # PyPI packages (installed by pixi with uv, resolved against the conda packages)

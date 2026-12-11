@@ -368,6 +368,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/joblib-1.6.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_client-8.10.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_core-5.9.1-pyhc90fa1f_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/latex2mathml-3.77.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lazy-loader-0.6-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/matplotlib-inline-0.2.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mendeleev-1.1.0-pymin39_hc455866_0.conda
@@ -1145,6 +1146,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/joblib-1.6.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_client-8.10.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jupyter_core-5.9.1-pyhc90fa1f_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/latex2mathml-3.77.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/lazy-loader-0.6-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/matplotlib-inline-0.2.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mendeleev-1.1.0-pymin39_hc455866_0.conda
@@ -3188,7 +3190,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/debugpy?source=compressed-mapping
+  - pkg:pypi/debugpy?source=hash-mapping
   run_exports: {}
   size: 2842039
   timestamp: 1793558459911
@@ -8641,7 +8643,7 @@ packages:
   license: BSD-2-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/wrapt?source=compressed-mapping
+  - pkg:pypi/wrapt?source=hash-mapping
   run_exports: {}
   size: 153549
   timestamp: 1793358802876
@@ -9416,8 +9418,7 @@ packages:
   - cached_property >=2.0.1,<2.0.2.0a0
   license: BSD-3-Clause
   license_family: BSD
-  purls:
-  - pkg:pypi/cached-property?source=compressed-mapping
+  purls: []
   run_exports: {}
   size: 3720
   timestamp: 1787678456483
@@ -9430,7 +9431,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/cached-property?source=compressed-mapping
+  - pkg:pypi/cached-property?source=hash-mapping
   run_exports: {}
   size: 16597
   timestamp: 1787678456483
@@ -10020,6 +10021,18 @@ packages:
   run_exports: {}
   size: 65503
   timestamp: 1760643864586
+- conda: https://conda.anaconda.org/conda-forge/noarch/latex2mathml-3.77.0-pyhd8ed1ab_0.conda
+  sha256: 1e55a609d57bf963f17d6efe56bbbf72b597e78c76f23a7d349bf8a82edb4689
+  md5: 13280b6c61dd7542c69582a16bad5000
+  depends:
+  - python >=3.8,<4.0
+  license: MIT
+  license_family: MIT
+  purls:
+  - pkg:pypi/latex2mathml?source=hash-mapping
+  run_exports: {}
+  size: 67672
+  timestamp: 1702029087312
 - conda: https://conda.anaconda.org/conda-forge/noarch/lazy-loader-0.6-pyhd8ed1ab_0.conda
   sha256: 861ab479f9997e44ebbf1a9c2f965e48f42990a044df3cb8636f948808de25ab
   md5: 4ed11ec126e6da490282edfd0673fea0
@@ -11341,30 +11354,22 @@ packages:
   - esrf-pathlib
   - palettable
   - pydantic>=1.8.2
-  - ruamel-yaml
   - pytest ; extra == 'test'
   - famewoks[test] ; extra == 'dev'
   - build ; extra == 'dev'
   - twine ; extra == 'dev'
-  - pre-commit ; extra == 'dev'
   - ruff ; extra == 'dev'
-  - mypy ; extra == 'dev'
-  - pyright ; extra == 'dev'
-  - pandas-stubs ; extra == 'dev'
-  - pytest-cov ; extra == 'dev'
-  - pytest-xdist ; extra == 'dev'
-  - hypothesis ; extra == 'dev'
   - ipympl ; extra == 'doc'
   - ipykernel ; extra == 'doc'
   - nbsphinx ; extra == 'doc'
   - nbsphinx-link>=0.4 ; extra == 'doc'
-  - sphinx<9.0.0 ; extra == 'doc'
+  - sphinx ; extra == 'doc'
   - sphinx-copybutton ; extra == 'doc'
   - pydata-sphinx-theme ; extra == 'doc'
   - myst-parser ; extra == 'doc'
-  - docutils<0.22 ; extra == 'doc'
+  - docutils<0.23 ; extra == 'doc'
   - famewoks[dev,doc] ; extra == 'all'
-  requires_python: '>=3.11'
+  requires_python: '>=3.10'
 - pypi: ../larixite
   name: larixite
   requires_dist:
