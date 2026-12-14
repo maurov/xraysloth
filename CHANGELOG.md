@@ -38,6 +38,10 @@ stays installable.
   - README: sloth described as an archive of ideas and old projects moved to
     xraylarch and larixite, and as a development environment.
 
+### Added
+  - Development environment: packages for documents and the web (conda-forge):
+    pypdf, pymupdf, pdfplumber, markitdown, trafilatura and python-duckdb.
+
 ### Removed
   - `binder/make_env.sh`, `binder/devstack.txt` and
     `binder/requirements-{dev,doc,jupyter,nexus,larch,ewoks,projects,mamba-only}.txt`.

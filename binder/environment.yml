@@ -32,6 +32,8 @@ dependencies:
 - cffi ==2.1.1 py312h703531f_4
 - charset-normalizer ==3.5.3 h1114479_0
 - contourpy ==1.4.0 py312h9be0db6_3
+- cryptography ==50.0.2 py311hc91d8b8_1
+- curl ==8.23.0 ha042cf0_0
 - cyrus-sasl ==2.1.28 h33492a9_2
 - cython ==3.3.2 py312h03570ca_0
 - dbus ==1.16.2 he8c428d_2
@@ -45,11 +47,13 @@ dependencies:
 - fisx ==1.3.2 py312h4155f9e_3
 - fontconfig ==2.18.4 h4db4eae_0
 - fonttools ==4.69.1 py312h8b7ec3f_1
+- freeglut ==3.2.2 h215f996_4
 - freetype ==2.15.0 ha770c72_0
 - fribidi ==1.0.18 h7cc23a3_0
 - gdk-pixbuf ==2.44.8 he37c42e_4
 - gemmi ==0.7.5 py312h27102bb_0
 - gh ==2.106.1 hfc2019e_0
+- giflib ==6.1.3 hebe6cf0_2
 - git ==2.56.1 pl5440hd619e0c_1
 - glab ==1.135.0 hee9eb32_0
 - glib ==2.90.2 hdecbc42_0
@@ -71,6 +75,7 @@ dependencies:
 - imath ==3.2.3 h923cf36_1
 - intel-gmmlib ==22.10.2 h7148c6a_0
 - intel-media-driver ==26.1.6 hecca717_0
+- jbig2dec ==0.20 h2e0aa2d_0
 - jonquil ==0.3.2 gfortran_h956d735_0
 - keyutils ==1.6.3 h7cc23a3_1
 - kiwisolver ==1.5.1 py312h9be0db6_5
@@ -78,10 +83,12 @@ dependencies:
 - lame ==4.0 h770b6ad_1
 - lcms2 ==2.20 h9073bf1_0
 - ld_impl_linux-64 ==2.46.1 default_hbd61a6d_103
+- leptonica ==1.87.0 hd4727f9_2
 - lerc ==4.3.0 he78707d_0
 - level-zero ==1.36.0 h7148c6a_0
 - libabseil ==20260817.0 cxx17_hbb87c76_2
 - libaec ==1.1.8 h659bb9a_1
+- libarchive ==3.8.11 gpl_h0bafa77_101
 - libass ==0.17.5 h3b6f6bf_1
 - libavif16 ==1.4.2 h0563ae5_7
 - libblas ==3.11.0 12_h5875eb1_mkl
@@ -110,8 +117,10 @@ dependencies:
 - libfreetype6 ==2.15.0 h5e6c136_0
 - libgcc ==16.2.0 ha9f2e26_7
 - libgcc-ng ==16.2.0 h69a702a_7
+- libgcrypt-lib ==1.12.2 h7cc23a3_2
 - libgfortran ==16.2.0 h69a702a_7
 - libgfortran5 ==16.2.0 h6b99dfc_7
+- libgirepository ==1.86.0 h6d5faa7_4
 - libgl ==1.7.0 ha4b6fd6_5
 - libgl-devel ==1.7.0 ha4b6fd6_5
 - libglib ==2.90.2 hb382ddc_0
@@ -119,6 +128,8 @@ dependencies:
 - libglvnd ==1.7.0 ha4b6fd6_5
 - libglx ==1.7.0 ha4b6fd6_5
 - libglx-devel ==1.7.0 ha4b6fd6_5
+- libgpg-error ==1.62 hee9eb32_0
+- libgumbo ==1.0.0 h3f2d84a_1
 - libharfbuzz ==15.0.0 h23af247_0
 - libharfbuzz-devel ==15.0.0 h23af247_0
 - libhwloc ==2.15.0 default_hd7c4d0c_1001
@@ -128,6 +139,8 @@ dependencies:
 - libjxl ==0.13.0 heb2dce7_0
 - liblapack ==3.11.0 12_h5e43f62_mkl
 - liblapacke ==3.11.0 12_hdba1596_mkl
+- libllvm23 ==23.1.6 h474f4eb_0
+- libllvmspirv23 ==23.1.2 h7ef34fa_0
 - liblzma ==5.8.5 h7cc23a3_0
 - libnghttp2 ==1.71.0 hc5e5977_1
 - libnsl ==2.0.1 hb9d3cd8_1
@@ -161,7 +174,9 @@ dependencies:
 - libpython ==3.12.16 ha57cdbe_0_cpython
 - libraqm ==0.11.0 h6406941_0
 - librdkit ==2026.9.3 h61648e3_0
+- libre2-11 ==2026.12.8 h02ca46f_0
 - librsvg ==2.62.4 ha427ee3_0
+- libsecret ==0.21.8 h1befa4b_1
 - libsndfile ==1.2.2 hbc6d301_3
 - libsodium ==1.0.22 hebe6cf0_3
 - libsqlite ==3.54.1 h13e7031_0
@@ -191,23 +206,31 @@ dependencies:
 - llvm-openmp ==23.1.7 h7148c6a_0
 - lxml ==6.2.1 py312h12aa15f_0
 - lz4-c ==1.11.1 hee9eb32_0
+- lzo ==2.10 hebe6cf0_1003
 - markupsafe ==3.0.4 py312h8b7ec3f_5
 - matplotlib-base ==3.11.2 py312hfe9aac7_1
 - mctc-lib ==0.7.0 gfortran_h75e9a63_0
+- mesa-lavapipe ==26.3.1 h1d927ee_1
+- mesa-libgallium ==26.3.1 h1d927ee_1
+- mesa-llvmpipe ==26.3.1 he91aab1_1
+- mesalib ==26.3.1 hd0198dc_1
 - mkl ==2026.2.1 hd2095e1_11
 - mkl_fft ==2.4.0 py312h3af4d86_3
 - mpc ==1.4.1 ha2cb11d_0
 - mpfr ==4.2.2 ha2cb11d_1
 - mpg123 ==1.33.7 h877a99e_1
+- msal_extensions ==1.3.1 py312h7900ff3_2
 - msgpack-python ==1.2.4 py312h9be0db6_1
 - msgspec ==0.22.0 py312h5cc1888_1
 - multicharge ==0.6.0 gfortran_hdf8bc47_0
+- mupdf ==1.28.6 py312h415d949_1
 - ncurses ==6.6 hdb14827_1
 - nodejs ==26.13.1 h7dc8d62_0
 - numcodecs ==0.17.1 py312h0ec8046_1
 - numexpr ==2.14.2 mkl_py312h67929eb_1
 - numpy ==2.5.5 py312he827f4e_1
 - ocl-icd ==2.3.4 hb03c661_1
+- onnxruntime ==1.32.0 py312hc0d5d67_0_cpu
 - opencl-headers ==2025.6.13 hecca717_0
 - opencv ==5.1.0 qt6_h12f39d8_600
 - openexr ==3.5.5 h6fc6928_0
@@ -226,6 +249,8 @@ dependencies:
 - pillow ==13.0.0 py312h38079b3_1
 - pixman ==0.46.4 h54a6638_3
 - polars-runtime-32 ==2.2.0 py311hb519a9e_2
+- portalocker ==3.2.0 py312h7900ff3_2
+- protobuf ==7.35.1 py312h4557541_7
 - psutil ==7.2.2 py312h1b36aeb_4
 - psycopg2 ==2.9.13 py312ha13dc4e_0
 - pthread-stubs ==0.4 h7cc23a3_1004
@@ -236,19 +261,25 @@ dependencies:
 - pycifrw ==5.0.1 py312h4c3975b_0
 - pydantic-core ==2.50.5 py312hc767a74_0
 - pyfai-base ==2026.9.0 py312hf79963d_0
+- pygobject ==3.58.2 py312hcb680a2_0
 - pymatgen ==2026.10.24 np2py312h32d774f_0
 - pymatgen-core ==2026.12.3 py312h1b36aeb_0
 - pymca ==5.9.7 np2py312h32d774f_2
+- pymupdf ==2.2 py312hc31f94a_1
+- pypdfium2 ==5.13.0 py312h1b36aeb_1
 - pyqt6 ==6.12.0 py312h63e718d_0
 - pyqt6-sip ==13.13.0 py312ha6a3dbb_0
 - python ==3.12.16 h5f976f7_0_cpython
+- python-duckdb ==2.0.1 py312h4d72e2a_0
 - pyyaml ==6.0.3 py312h8b7ec3f_4
 - pyzmq ==27.3.0 py312h8a5ba0d_1
 - qhull ==2020.2 haf43d43_6
 - qt6-main ==6.12.0 pl5321hb5a8836_2
 - rav1e ==0.8.1 hbab41bb_2
 - rdkit ==2026.9.3 py312h5eb2359_0
+- re2 ==2026.12.8 hbf548d4_0
 - readline ==8.3 hd6e31c0_1
+- regex ==2026.12.10 py312h1b36aeb_0
 - ruamel.yaml.clib ==0.2.15 py312h1b36aeb_6
 - s2n ==1.7.14 h9f1c1ea_2
 - scikit-image ==0.26.0 np2py312hd613345_1
@@ -270,6 +301,7 @@ dependencies:
 - tblite ==0.8.0 gfortran_hdf8bc47_0
 - tblite-python ==0.8.0 py312h0536e37_0
 - tcm ==1.6.0 haa8c3ee_0
+- tesseract ==5.5.4 h00735b0_0
 - tk ==8.6.13 noxft_h1df4ec4_4
 - toml-f ==0.5.2 gfortran_h956d735_0
 - tornado ==6.6.2 py312h1b36aeb_0
@@ -316,6 +348,11 @@ dependencies:
 - annotated-types ==0.8.0 pyhd8ed1ab_0
 - ase ==3.30.0 pyhd8ed1ab_0
 - asttokens ==3.0.2 pyhd8ed1ab_0
+- azure-ai-documentintelligence ==1.0.2 pyhcf101f3_1
+- azure-core ==1.41.0 pyhd8ed1ab_1
+- azure-identity ==1.27.1 pyhd8ed1ab_0
+- babel ==2.19.0 pyh5ded981_0
+- beautifulsoup4 ==4.15.0 pyha770c72_0
 - bibtexparser ==2.1.0 pyhd8ed1ab_0
 - blinker ==1.9.0 pyhff2d567_0
 - bokeh ==3.10.2 pyhd8ed1ab_0
@@ -325,10 +362,14 @@ dependencies:
 - certifi ==2026.11.20 pyhd8ed1ab_0
 - click ==8.5.1 pyh5ded981_0
 - cloudpickle ==3.1.3 pyh5ded981_0
+- cobble ==0.1.4 pyhd8ed1ab_0
 - colorama ==0.4.6 pyhd8ed1ab_1
 - comm ==0.2.3 pyhe01879c_0
+- courlan ==1.4.0 pyhcf101f3_0
 - cpython ==3.12.16 py312hd8ed1ab_0
 - cycler ==0.12.1 pyhcf101f3_2
+- dateparser ==1.5.1 pyh5ded981_0
+- defusedxml ==0.7.1 pyhd8ed1ab_0
 - deprecated ==1.3.1 pyhd8ed1ab_1
 - donfig ==0.8.1.post1 pyhd8ed1ab_1
 - emcee ==3.1.6 pyhd8ed1ab_1
@@ -348,6 +389,7 @@ dependencies:
 - fsspec ==2026.9.0 pyhd8ed1ab_0
 - future ==1.0.0 pyhd8ed1ab_2
 - glymur ==0.15.0.post2 pyhd8ed1ab_0
+- htmldate ==1.11.0 pyh5ded981_0
 - idna ==3.21 pyh5ded981_0
 - imageio ==2.38.2 pyh5ded981_0
 - importlib-resources ==7.1.0 pyhd8ed1ab_0
@@ -355,25 +397,37 @@ dependencies:
 - ipykernel ==7.4.0 pyh4a3486f_0
 - ipython ==9.19.1 pyh53cf698_0
 - ipython_pygments_lexers ==1.2.0 pyh5ded981_0
+- isodate ==0.7.2 pyhd8ed1ab_1
 - itsdangerous ==2.2.0 pyhd8ed1ab_1
 - jedi ==0.20.1 pyh5ded981_0
 - jinja2 ==3.1.6 pyhcf101f3_1
 - joblib ==1.6.0 pyhcf101f3_0
 - jupyter_client ==8.10.0 pyhcf101f3_0
 - jupyter_core ==5.9.1 pyhc90fa1f_0
+- justext ==3.0.2 pyh29332c3_0
+- latex2mathml ==3.77.0 pyhd8ed1ab_0
 - lazy-loader ==0.6 pyhd8ed1ab_0
+- lxml-html-clean ==0.4.7 pyh5ded981_0
+- magika ==0.6.2 pyhd8ed1ab_0
+- mammoth ==1.13.1 pyhd8ed1ab_0
+- markdownify ==1.2.4 pyh5ded981_0
+- markitdown ==0.1.8 pyhc364b38_0
 - matplotlib-inline ==0.2.2 pyh5ded981_1
 - mendeleev ==1.1.0 pymin39_hc455866_0
 - monty ==2026.10.21 pyhc364b38_0
 - mpmath ==1.4.1 pyhd8ed1ab_0
+- msal ==1.39.0 pyhd8ed1ab_0
 - munkres ==1.1.4 pyhd8ed1ab_1
 - narwhals ==2.30.0 pyh5ded981_0
 - nest-asyncio2 ==1.7.4 pyh5ded981_0
 - networkx ==3.7 pyhc364b38_0
 - numdifftools ==0.11.1 pyhd8ed1ab_0
+- olefile ==0.47 pyhd8ed1ab_1
 - packaging ==26.4 pyhc364b38_0
 - palettable ==3.3.3 pyhd8ed1ab_1
 - parso ==0.8.7 pyhcf101f3_0
+- pdfminer.six ==20260107 pyhd8ed1ab_1
+- pdfplumber ==0.11.10 pyhcf101f3_1
 - pexpect ==4.9.0 pyhd8ed1ab_1
 - pint ==0.26.2 pyhc364b38_0
 - pip ==26.3 pyh8b19718_0
@@ -391,12 +445,17 @@ dependencies:
 - pydantic ==2.14.4 pyh5ded981_0
 - pyfiglet ==0.8.post1 py_0
 - pygments ==2.21.0 pyhcf101f3_0
+- pyjwt ==2.15.1 pyh5ded981_0
 - pylatexenc ==2.11 pyhd8ed1ab_0
 - pyparsing ==3.3.3 pyh5ded981_0
+- pypdf ==7.3.1 pyh5ded981_0
 - pyqtgraph ==0.14.0 pyhd8ed1ab_0
 - python-abi3 ==3.12 he1d15d4_3
 - python-dateutil ==2.9.0.post0 pyhe01879c_2
+- python-dotenv ==1.2.4 pyh5ded981_0
+- python-flatbuffers ==26.12.11 pyh8a4d9d4_0
 - python-gil ==3.12.16 hd8ed1ab_0
+- python-pptx ==1.0.2 pyhcf101f3_1
 - python-tzdata ==2026.6 pyh5ded981_0
 - python_abi ==3.12 9_cp312
 - pytools ==2026.1.1 pyhd8ed1ab_0
@@ -409,25 +468,32 @@ dependencies:
 - ruamel.yaml ==0.19.1 pyhcf101f3_0
 - setuptools ==84.2.1 pyhe730653_0
 - six ==1.17.0 pyhe01879c_1
+- soupsieve ==4.1.5 pyhd8ed1ab_0
 - stack_data ==0.6.3 pyhd8ed1ab_1
 - sympy ==1.14.0 pyh2585a3b_106
 - tabulate ==0.10.0 pyhcf101f3_0
 - threadpoolctl ==3.8.0 pyhc455866_0
 - tifffile ==2026.11.26 pyhc364b38_0
+- tld ==0.13.2 pyh5ded981_1
 - toml ==0.10.2 pyhcf101f3_3
 - tomli ==2.5.0 pyh5ded981_0
 - tqdm ==4.70.1 pyhfa0c392_0
+- trafilatura ==2.0.0 pyh29332c3_1
 - traitlets ==5.16.1 pyhcf101f3_0
 - typing-extensions ==4.16.0 h69aa097_0
 - typing-inspection ==0.4.5 pyh5ded981_0
 - typing_extensions ==4.16.0 pyhcf101f3_0
 - tzdata ==2026e h5d301ff_0
+- tzlocal ==5.4.5 pyhfa0c392_0
 - uncertainties ==3.2.3 pyhd8ed1ab_0
 - urllib3 ==2.8.0 pyh5ded981_1
 - wayland-protocols ==1.50 hd8ed1ab_0
 - werkzeug ==3.1.9 pyh5ded981_0
 - wheel ==0.48.0 pyhd8ed1ab_0
+- xlrd ==2.0.2 pyhd8ed1ab_0
+- xlsxwriter ==3.2.9 pyhd8ed1ab_0
 - xyzservices ==2026.9.1 pyhd8ed1ab_0
+- youtube-transcript-api ==1.2.6 pyh5ded981_0
 - zarr ==3.4.2 pyhc364b38_0
 - zipp ==4.1.2 pyh5ded981_0
 - pip
@@ -451,7 +517,6 @@ dependencies:
   - pdbpp==0.12.1
   - agilent-format==0.4.7
   - sphinx-autodoc-typehints==3.5.2
-  - defusedxml==0.7.1
   - xsdata==26.11.1
   - hiredis==3.5.0
   - sphinxcontrib-htmlhelp==2.1.0
@@ -469,7 +534,6 @@ dependencies:
   - jmespath==1.1.0
   - fqdn==1.6.0
   - pydantic-extra-types==2.11.1
-  - xlrd==2.0.2
   - nbformat==5.11.1
   - colorcet==3.2.1
   - xafsmass==1.8.0
@@ -550,7 +614,6 @@ dependencies:
   - annotated-doc==0.0.7
   - ewoksutils==1.10.0
   - tinycss2==1.5.1
-  - python-dotenv==1.2.4
   - certipy==0.2.3
   - slicer==0.0.8
   - ipyvue==3.1.1
@@ -570,7 +633,6 @@ dependencies:
   - jupyter-sphinx==0.5.3
   - stompest==2.3.0
   - opentsne==1.0.4
-  - babel==2.19.0
   - async-generator==1.10
   - myst-parser==5.2.0
   - partd==1.4.2
@@ -579,12 +641,10 @@ dependencies:
   - sphinxcontrib-napoleon==0.7
   - sphinxcontrib-jquery==4.1
   - apeye-core==1.1.5
-  - regex==2026.12.6
   - webencodings==0.6.1
   - argon2-cffi-bindings==26.2.0
   - rfc3339-validator==0.1.4
   - isoduration==20.11.0
-  - tzlocal==5.4.5
   - lsprotocol==2025.0.0
   - python-louvain==0.16
   - icat-plus-client==6.0.1
@@ -594,10 +654,8 @@ dependencies:
   - httpcore==1.0.9
   - pyspellchecker==0.9.1
   - jaraco-classes==3.4.0
-  - cryptography==51.0.1
   - zict==3.0.0
   - keyring==25.7.0
-  - dateparser==1.5.1
   - nbconvert==7.17.2
   - rich==15.0.0
   - lark==1.3.1
@@ -611,7 +669,6 @@ dependencies:
   - querypool==1.1.0
   - rstcheck-core==1.3.2
   - sphinx-rtd-theme==3.1.0
-  - beautifulsoup4==4.15.0
   - ipyvolume==0.6.3
   - apeye==1.4.1
   - jupyter-book==2.2.0
@@ -650,7 +707,6 @@ dependencies:
   - pyopengl-accelerate==3.1.10
   - sqlalchemy-utils==0.43.0
   - requests-cache==1.3.3
-  - xlsxwriter==3.3.5
   - anyio==4.16.0
   - optype==0.19.0
   - esbonio==2.1.0
@@ -741,7 +797,6 @@ dependencies:
   - webcolors==25.10.0
   - ipytree==0.2.2
   - qasync==0.28.0
-  - soupsieve==4.1.4
   - uri-template==1.3.0
   - python-discovery==1.9.10
   - cattrs==26.2.1
