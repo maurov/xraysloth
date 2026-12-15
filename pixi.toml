@@ -155,7 +155,7 @@ jupyter-book = "*"
 numpydoc = "*"
 nbsphinx = "*"  #: for converting ipynb in documentation
 nbsphinx-link = "*"
-nbconvert = { version = "*", extras = ["webpdf"] }  #: Pyppeteer instead of Xetex for PDF
+nbconvert = { version = "*", extras = ["webpdf"] }  #: PDF via playwright/Chromium instead of Xetex (`pixi run browser`; or `pixi run nbpdf`)
 sphinxcontrib-jquery = "*"
 sphinxcontrib-video = "*"
 sphinx-subfigure = "*"
@@ -187,7 +187,7 @@ notebook = ">=5.3"
 nbformat = "*"
 seaborn = "*"
 anywidget = "*"  #: plotly in jupyterlab
-kaleido = "*"  #: static image export for plotly
+kaleido = "*"  #: static image export for plotly (`pixi run browser-kaleido`)
 ipywidgets-bokeh = "*"
 # <nexus>
 pyresttable = "*"
@@ -324,7 +324,10 @@ docs = { features = ["lib", "docs", "py312"], no-default-feature = true }
 # ---------------------------------------------------------------------------------------
 [tasks]
 devstack-local = { cmd = "python binder/pixi_env.py devstack-local", description = "Install the private checkouts of binder/devstack.local.txt (editable, --no-deps)" }
-check = { cmd = "python binder/pixi_env.py check", description = "Check the env: imports, Qt bindings, conda-only packages, CLI tools" }
+check = { cmd = "python binder/pixi_env.py check", description = "Check the env: imports, Qt bindings, conda-only packages, CLI tools, Chromium" }
+browser = { cmd = "playwright install chromium", description = "Download the headless Chromium of playwright to ~/.cache/ms-playwright (nbconvert webpdf)" }
+browser-kaleido = { cmd = "kaleido_get_chrome", description = "Download the Chrome of kaleido (plotly static export) to ~/.local/share/choreographer" }
+nbpdf = { cmd = "python binder/pixi_env.py nbpdf", description = "Notebook to PDF with the Chrome of kaleido: pixi run nbpdf NOTEBOOK [-o PDF]" }
 kernel = { cmd = "python -m ipykernel install --user --name sloth262 --display-name 'Python (sloth262)'", description = "Register the Jupyter kernel sloth262" }
 export-binder = { cmd = "python binder/pixi_env.py export-binder", description = "Write binder/environment.yml from the binder env" }
 lint = { cmd = "ruff check sloth", description = "Lint sloth" }

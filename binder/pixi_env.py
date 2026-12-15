@@ -6,8 +6,12 @@ Subcommands:
                     (gitignored) in editable mode, with `pip install --no-deps -e`
     check           checks: pip check, key imports, no PyQt5/PySide6, conda-only
                     packages not replaced from PyPI (and newer builds not installable),
-                    CLI tools and their login
+                    CLI tools and their login, headless Chromium of playwright,
+                    Chrome of kaleido (plotly static export)
     export-binder   write binder/environment.yml from the `binder` env of pixi.lock
+    nbpdf NOTEBOOK [-o PDF]
+                    notebook to PDF with the Chrome of kaleido (no playwright): HTML
+                    with the `webpdf` template of nbconvert, printed by headless Chrome
 
 Environment variables:
     DEVEL_ROOT  directory containing the local checkouts (default: parent of this repo)
@@ -24,6 +28,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from importlib.metadata import PackageNotFoundError, distribution
 from pathlib import Path
 
@@ -178,6 +183,76 @@ def check_cli() -> bool:
     return ok
 
 
+def check_browser() -> bool:
+    """Warn when the Chromium expected by playwright is missing or does not start.
+
+    Only warnings: the browser lives outside the env (`~/.cache/ms-playwright`) and is
+    needed only by `nbconvert --to webpdf` and other headless rendering.
+    """
+    if shutil.which("playwright") is None:
+        warn("playwright not installed: skipping the Chromium check")
+        return True
+    out = run(["playwright", "install", "--dry-run", "chromium"], capture=True)
+    dirs = [Path(m) for m in re.findall(r"Install location:\s+(\S+)", out.stdout)]
+    dirs = [d for d in dirs if "chromium" in d.name]
+    if out.code or not dirs:
+        warn("cannot get the Chromium location from 'playwright install --dry-run'")
+        return True
+    missing = [d for d in dirs if not d.is_dir()]
+    if missing:
+        names = ", ".join(d.name for d in missing)
+        warn(f"Chromium for playwright missing ({names}): run 'pixi run browser'")
+        warn("  (without it, notebook to PDF: 'pixi run nbpdf NOTEBOOK')")
+        return True
+    code = (
+        "from playwright.sync_api import sync_playwright\n"
+        "with sync_playwright() as p:\n"
+        "    b = p.chromium.launch(); print(b.version); b.close()\n"
+    )
+    out = run([sys.executable, "-c", code], capture=True)
+    if out.code:
+        err = (out.stderr.strip().splitlines() or ["?"])[-1]
+        warn(f"Chromium does not start ({err}): system libraries missing? run")
+        warn("  'sudo $(pixi run -e default which playwright) install-deps chromium'")
+    else:
+        print(f"  chromium   {out.stdout.strip()} ({dirs[0].parent})")
+    return True
+
+
+def kaleido_chrome() -> str | None:
+    """Chrome used by kaleido: its download, else a system Chrome/Chromium."""
+    find = "from choreographer.browsers.chromium import Chromium\n"
+    find += "print(Chromium.find_browser(skip_local=False) or '')\n"
+    out = run([sys.executable, "-c", find], capture=True)
+    return out.stdout.strip() or None
+
+
+def check_kaleido() -> bool:
+    """Warn when kaleido (plotly static export) has no Chrome or cannot render.
+
+    Only warnings: kaleido downloads Chrome outside the env
+    (`~/.local/share/choreographer/deps`, found without configuration).
+    """
+    if importlib.util.find_spec("kaleido") is None:
+        warn("kaleido not installed: skipping the plotly export check")
+        return True
+    path = kaleido_chrome()
+    if path is None:
+        warn("no Chrome for kaleido: run 'pixi run browser-kaleido'")
+        return True
+    code = (
+        "import plotly.graph_objects as go, plotly.io as pio\n"
+        "print(len(pio.to_image(go.Figure(go.Scatter(y=[1, 3, 2])), format='png')))\n"
+    )
+    out = run([sys.executable, "-c", code], capture=True)
+    if out.code:
+        err = (out.stderr.strip().splitlines() or ["?"])[-1]
+        warn(f"plotly PNG export with kaleido failed ({err}), Chrome: {path}")
+    else:
+        print(f"  kaleido    PNG export OK, Chrome: {path}")
+    return True
+
+
 def check() -> int:
     status = True
     info("pip check")
@@ -190,6 +265,10 @@ def check() -> int:
     status &= check_conda_only(pixi_list())
     info("CLI tools")
     status &= check_cli()
+    info("headless Chromium (playwright)")
+    status &= check_browser()
+    info("Chrome for kaleido (plotly static export)")
+    status &= check_kaleido()
     if status:
         info("all checks OK")
     else:
@@ -230,10 +309,50 @@ def export_binder() -> int:
     return 0
 
 
+# --- nbpdf ----------------------------------------------------------------------------
+#: time given to the page scripts (MathJax, widgets) before printing, in milliseconds
+NBPDF_JS_BUDGET: int = 10000
+
+
+def nbpdf(notebook: Path, output: Path | None) -> int:
+    """Notebook to PDF with kaleido's Chrome, instead of playwright's Chromium."""
+    chrome = kaleido_chrome()
+    if chrome is None:
+        warn("no Chrome for kaleido: run 'pixi run browser-kaleido'")
+        return 1
+    #: pixi runs tasks in the workspace root: relative paths are from the caller's cwd
+    cwd = Path(os.environ.get("INIT_CWD", Path.cwd()))
+    notebook = cwd / notebook
+    output = cwd / (output or notebook.with_suffix(".pdf"))
+    with tempfile.TemporaryDirectory() as tmp:
+        cmd = [sys.executable, "-m", "jupyter", "nbconvert", "--to", "html"]
+        cmd += ["--template", "webpdf", "--output-dir", tmp, "--output", "nb"]
+        if run([*cmd, str(notebook)]).code:
+            return 1
+        cmd = [chrome, "--headless", "--no-pdf-header-footer"]
+        cmd += [f"--virtual-time-budget={NBPDF_JS_BUDGET}", f"--print-to-pdf={output}"]
+        out = run([*cmd, (Path(tmp) / "nb.html").as_uri()], capture=True)
+    if out.code or not output.is_file():
+        sys.stderr.write(out.stderr)
+        warn(f"Chrome failed to print {notebook}")
+        return 1
+    info(f"wrote {output}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Helper tasks for the pixi env")
-    parser.add_argument("command", choices=["devstack-local", "check", "export-binder"])
-    cmd = parser.parse_args().command
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("devstack-local")
+    sub.add_parser("check")
+    sub.add_parser("export-binder")
+    pdf = sub.add_parser("nbpdf", help="notebook to PDF with the Chrome of kaleido")
+    pdf.add_argument("notebook", type=Path)
+    pdf.add_argument("-o", "--output", type=Path, help="default: NOTEBOOK.pdf")
+    args = parser.parse_args()
+    cmd = args.command
+    if cmd == "nbpdf":
+        return nbpdf(args.notebook, args.output)
     if cmd == "devstack-local":
         return devstack_local()
     if cmd == "check":

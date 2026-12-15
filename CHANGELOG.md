@@ -41,6 +41,15 @@ stays installable.
 ### Added
   - Development environment: packages for documents and the web (conda-forge):
     pypdf, pymupdf, pdfplumber, markitdown, trafilatura and python-duckdb.
+  - Task `pixi run browser`: downloads the headless Chromium of playwright
+    (`~/.cache/ms-playwright`, outside the env) used by `nbconvert --to webpdf`;
+    `pixi run check` warns when it is missing or does not start.
+  - Task `pixi run browser-kaleido`: downloads the Chrome used by kaleido for
+    plotly static export (`~/.local/share/choreographer`, outside the env);
+    `pixi run check` warns when it is missing or a PNG export fails.
+  - Task `pixi run nbpdf NOTEBOOK [-o PDF]`: notebook to PDF with the Chrome of
+    kaleido instead of playwright (nbconvert `webpdf` template printed by headless
+    Chrome), for systems where playwright has no Chromium.
 
 ### Removed
   - `binder/make_env.sh`, `binder/devstack.txt` and

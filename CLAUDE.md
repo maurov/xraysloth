@@ -162,7 +162,14 @@ Known remaining issues: 7 modules fail to import (`io.rixs_aps_gsecars`,
   `pixi update`; never edit it by hand.
 - Tasks: `pixi run check` (`pip check`, key imports, no PyQt5/PySide6, conda-only
   packages, CLI versions, hint when `gh`/`glab` are not logged in; authentication is
-  never stored in the repo), `devstack-local`, `export-binder`, `kernel` (Jupyter kernel
+  never stored in the repo; warning when playwright's Chromium is missing or does not
+  start), `devstack-local`, `browser` (`playwright install chromium` to
+  `~/.cache/ms-playwright`: not on conda-forge, outside the env, rerun after a
+  playwright update; not in Binder), `browser-kaleido` (`kaleido_get_chrome` to
+  `~/.local/share/choreographer/deps`, found by kaleido without configuration; check
+  renders a plotly PNG), `nbpdf NOTEBOOK [-o PDF]` (nbconvert `webpdf` template printed
+  by kaleido's Chrome, no playwright: for WSL Ubuntu 20.04, where playwright 1.66 has no
+  Chromium), `export-binder`, `kernel` (Jupyter kernel
   `sloth262`), `lint`, `test`, `dist`; `test-lib` in the `test-py3XX` envs.
 
 ## Working conventions
