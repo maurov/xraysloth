@@ -47,6 +47,8 @@ stays installable.
     and the automatically generated reference. Removed the notes on the data model
     (deprecated) and the old setup notes of a virtual machine. README: removed the
     link to the old documentation backup, no longer online.
+  - License file moved back to the repository root (`LICENSE`, GPL-3.0), where GitHub
+    detects it (README license badge).
   - `docs/build_docs.py` (task `pixi run -e docs build-docs`): build the documentation
     locally, `--open` opens it in the browser, `--clean` rebuilds from scratch.
   - README: sloth described as an archive of ideas and old projects moved to

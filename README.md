@@ -56,5 +56,5 @@ pixi shell         # activate it
 - **Documentation**: https://xraysloth.readthedocs.io [![Documentation Status](https://readthedocs.org/projects/xraysloth/badge/?version=latest)](https://xraysloth.readthedocs.io/en/latest/?badge=latest)
 - Tests: [![Tests status](https://github.com/maurov/xraysloth/actions/workflows/test-ubuntu.yml/badge.svg?branch=master)](https://github.com/maurov/xraysloth/actions/workflows/test-ubuntu.yml)
 - Citation: [![Citation DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.821221.svg)](https://doi.org/10.5281/zenodo.821221)
-- License: [![License](https://img.shields.io/github/license/maurov/xraysloth.svg)](https://github.com/maurov/xraysloth/blob/master/LICENSE.txt)
+- License: [![License](https://img.shields.io/github/license/maurov/xraysloth.svg)](https://github.com/maurov/xraysloth/blob/master/LICENSE)
 - BinderHub (*experimental*): [![Launch Sloth on Binder](https://img.shields.io/badge/launch-sloth-579ACA.svg)](https://mybinder.org/v2/gh/maurov/xraysloth/master?filepath=notebooks%2Findex.ipynb)
