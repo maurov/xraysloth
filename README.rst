@@ -47,6 +47,7 @@ Development environment
 Install `pixi <https://pixi.sh>`__, clone this repository next to the local
 checkouts of xraylarch, larixite and famewoks, then run in the repository::
 
+    pixi config set --global detached-environments ~/local/pixi/envs  # once per machine
     pixi install       # create/update the environment from pixi.lock
     pixi run check     # check the environment
     pixi shell         # activate it

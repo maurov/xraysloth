@@ -40,6 +40,28 @@ The main development environment for X-ray spectroscopy (`sloth262`, Python
 
       curl -fsSL https://pixi.sh/install.sh | bash
 
+- Keep the environments *detached*: in a common user-wide folder,
+  ``~/local/pixi/envs/`` (like the ``envs`` folder of conda), not in the
+  repository directory. Set it once per machine in the user configuration
+  (``~/.pixi/config.toml``)::
+
+      pixi config set --global detached-environments ~/local/pixi/envs
+
+  pixi then installs each environment in
+  ``~/local/pixi/envs/sloth262-<hash>/envs/<env>`` and makes ``.pixi/envs`` in
+  the repository a symbolic link to it; ``pixi info`` shows the prefix of each
+  environment. Do not use ``detached-environments = true``: it puts the
+  environments inside the package cache (``~/.cache/rattler``), so cleaning the
+  cache (``pixi clean cache`` or deleting the folder to free disk space) would
+  delete them too.
+
+  To move existing environments (from ``.pixi/envs`` or another detached
+  folder), change the setting, delete the old ones (``rm -rf .pixi/envs``, or
+  the old folder) and install again (``pixi install``, then
+  ``pixi run devstack-local`` if you use local private checkouts, listed in
+  the git-ignored ``binder/devstack.local.txt``): conda environments cannot be
+  moved by copying them.
+
 - Make sure the packages listed in ``binder/apt.txt`` are available in your
   system (if you have root access, otherwise ignore this step)::
 

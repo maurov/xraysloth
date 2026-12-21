@@ -27,6 +27,10 @@ stays installable.
     root replace mamba, `binder/make_env.sh` and the `binder/requirements-*.txt`
     files. Environments: `default` (local, with editable checkouts of xraylarch,
     larixite and famewoks) and `binder` (the same packages from git).
+  - The pixi environments are detached from the repository, in the user-wide folder
+    `~/local/pixi/envs/` (`pixi config set --global detached-environments
+    ~/local/pixi/envs`), outside the package cache; documented in the README and
+    the installation page.
   - `binder/environment.yml` is generated from `pixi.lock` (`pixi run
     export-binder`) for BinderHub.
   - Tasks `pixi run check|devstack-local|export-binder|kernel|lint|test|dist`

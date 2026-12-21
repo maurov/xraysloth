@@ -127,6 +127,14 @@ Known remaining issues: 7 modules fail to import (`io.rixs_aps_gsecars`,
   which project uses them.
 - **pixi is the only environment manager** (no mamba/conda commands, no `make_env.sh`).
   Scope: environment only; sloth itself is still built with setuptools.
+- **Environments are detached** (decided 2026-12-21): they live in a common user-wide
+  location, not in the repository directory: `~/local/pixi/envs/` (like conda's envs
+  folder, and not inside the package cache, so `pixi clean cache` or deleting
+  `~/.cache/rattler` does not remove them). Set once per machine in the user config
+  (`pixi config set --global detached-environments ~/local/pixi/envs` →
+  `~/.pixi/config.toml`); pixi then installs to
+  `~/local/pixi/envs/sloth262-<hash>/envs/<env>` and makes `.pixi/envs` a symlink to it.
+  Nothing in the manifest or tasks may assume envs under `.pixi/envs`.
 - Manifest layout:
   - `[dependencies]` — conda-forge packages: numeric stack, Qt via **PyQt6 only** (use the
     `*-base` packages: silx-base, pyfai-base, qtconsole-base, matplotlib-base, so that no
@@ -174,7 +182,8 @@ Known remaining issues: 7 modules fail to import (`io.rixs_aps_gsecars`,
 
 ## Working conventions
 
-- Dev env: `.pixi/envs/default` (sloth262, Python 3.12): `pixi install`, then
+- Dev env: environment `default` (sloth262, Python 3.12), detached outside the repo
+  (`pixi info` shows the prefix; `.pixi/envs` is a symlink): `pixi install`, then
   `pixi run devstack-local`; run tools with `pixi run ...` or in `pixi shell`.
 - Checks: `pixi run lint`, `pixi run test`, `pixi run dist` (build + `twine check`).
 - Versioning `YY.MAJOR.MINOR` (since 26.2; version in `sloth/__init__.py`, current
