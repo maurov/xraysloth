@@ -178,7 +178,8 @@ Known remaining issues: 7 modules fail to import (`io.rixs_aps_gsecars`,
   renders a plotly PNG), `nbpdf NOTEBOOK [-o PDF]` (nbconvert `webpdf` template printed
   by kaleido's Chrome, no playwright: for WSL Ubuntu 20.04, where playwright 1.66 has no
   Chromium), `export-binder`, `kernel` (Jupyter kernel
-  `sloth262`), `lint`, `test`, `dist`; `test-lib` in the `test-py3XX` envs.
+  `sloth262`), `lint`, `test`, `dist`; `test-lib` in the `test-py3XX` envs; `docs-html [outdir]` (Read the Docs) and
+  `build-docs [--open] [--clean]` (`docs/build_docs.py`, local build) in the `docs` env.
 
 ## Working conventions
 

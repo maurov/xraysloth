@@ -39,7 +39,7 @@ __year__ = "2014-2016"
 import sys, os, platform
 import math
 import numpy as np
-# see README.rst how to install XOP and SHADOW3
+# see README.md how to install XOP and SHADOW3
 HAS_SHADOW = False
 try:
     from Shadow import ShadowLib

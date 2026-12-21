@@ -29,7 +29,7 @@ from silx.gui.plot import PlotWindow
 from PyMca5.PyMcaGui.plotting.MaskImageWidget import MaskImageWidget
 from sloth import _resourcesPath
 
-# see README.rst how to install XOP and SHADOW3
+# see README.md how to install XOP and SHADOW3
 try:
     # from Shadow import ShadowLibExtensions as sd
     from Shadow import ShadowTools as st

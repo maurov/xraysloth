@@ -39,6 +39,11 @@ stays installable.
     `test-py314` with the sloth library alone (`pixi run -e test-py3XX test-lib`).
   - Read the Docs builds the documentation in the pixi environment `docs`
     (`pixi run -e docs docs-html`); installation page updated for pixi.
+  - Documentation in Markdown only: `README.rst` and the Sphinx pages (`docs/source`)
+    converted to Markdown (MyST); docstrings stay in reStructuredText. The changelog
+    is now included in the documentation.
+  - `docs/build_docs.py` (task `pixi run -e docs build-docs`): build the documentation
+    locally, `--open` opens it in the browser, `--clean` rebuilds from scratch.
   - README: sloth described as an archive of ideas and old projects moved to
     xraylarch and larixite, and as a development environment.
 
