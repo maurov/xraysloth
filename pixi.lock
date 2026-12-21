@@ -12582,19 +12582,11 @@ packages:
   - pytest-cov ; extra == 'test'
   - pygments ; extra == 'test'
   - sphinx ; extra == 'doc'
-  - larixite[test] ; extra == 'dev'
   - build ; extra == 'dev'
   - twine ; extra == 'dev'
-  - pre-commit ; extra == 'dev'
   - ruff ; extra == 'dev'
-  - mypy ; extra == 'dev'
-  - scipy-stubs ; extra == 'dev'
-  - types-pyyaml ; extra == 'dev'
-  - types-requests ; extra == 'dev'
-  - pytest-xdist ; extra == 'dev'
-  - hypothesis ; extra == 'dev'
   - larixite[dev,doc,jupyter,test,web] ; extra == 'all'
-  requires_python: '>=3.11'
+  requires_python: '>=3.9'
 - pypi: ../xraylarch
   name: xraylarch
   requires_dist:
