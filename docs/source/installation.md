@@ -1,44 +1,4 @@
-# Installation
-
-Currently, the recommended installation method is from source on a Linux-like
-environment.
-
-```{note}
-For Microsoft Windows users, it is recommended to run the following setup in a
-[Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
-Debian or Ubuntu are preferred Linux distributions. Furthermore, an optimized
-experience is obtained with [MobaXterm](https://mobaxterm.mobatek.net/).
-```
-
-## Jupyter kernel (for ESRF users)
-
-You can install a `sloth` kernel and use it directly on the ESRF cloud.
-
-- First of all, login into <https://jupyter-slurm.esrf.fr>
-
-- Open a terminal and install the kernel:
-
-  ```bash
-  /home/esrf/rovezzi/local/conda/envs/sloth/bin/python -m ipykernel install --user --name sloth --display-name "sloth"
-  ```
-
-- You now create and run notebooks using the `sloth` kernel.
-
-```{note}
-To get your experimental data accessible into the notebook, you should create a
-symbolic link in your home directory.
-```
-
-## Library only
-
-The `sloth` library can be installed with pip (from a clone of the repository):
-
-```bash
-git clone https://github.com/maurov/xraysloth.git
-pip install ./xraysloth
-```
-
-## Development environment
+# Development environment
 
 The main development environment for X-ray spectroscopy (`sloth262`, Python
 3.12, conda-forge) is managed with [pixi](https://pixi.sh) (`pixi.toml` and
@@ -91,8 +51,17 @@ The main development environment for X-ray spectroscopy (`sloth262`, Python
   pixi run check
   ```
 
-- Activate it with `pixi shell`, or run single commands with `pixi run ...`.
-  `pixi run kernel` registers the Jupyter kernel `sloth262`.
+- Activate it with `pixi shell`, or run single commands with `pixi run ...`
+  (e.g. `pixi run jupyter lab`). `pixi run kernel` registers the Jupyter kernel
+  `sloth262`.
+
+- To activate it from any directory, e.g. with a shell alias (`--frozen` uses
+  the environment as installed, without checking or updating `pixi.lock`; run
+  `pixi install` in the repository after changing it):
+
+  ```bash
+  alias sloth='eval "$(pixi shell-hook --manifest-path $HOME/devel/xraysloth/pixi.toml --frozen -e default)"'
+  ```
 
 - Other environments: `test-py312`, `test-py313`, `test-py314` (the
   library alone, `pixi run -e test-py312 test-lib`) and `docs` (this
@@ -108,65 +77,8 @@ The main development environment for X-ray spectroscopy (`sloth262`, Python
 - The same environment is available on BinderHub (`binder/environment.yml`,
   generated from `pixi.lock` with `pixi run export-binder`).
 
-## Daily working environment
-
-For a daily working environment, you should use a
-[Python IDE](https://wiki.python.org/moin/IntegratedDevelopmentEnvironments).
-
-Recommended IDEs are:
-
-- [Microsoft Visual Studio Code](https://code.visualstudio.com/):
-
-  ```bash
-  wget https://go.microsoft.com/fwlink/?LinkID=760868
-  dpkg -i <downloaded_file.deb>
-  ```
-
-  ```{note}
-  Under Windows install it the application the standard way and use the
-  integrated WSL extension.
-  ```
-
-- [Spyder](https://www.spyder-ide.org/) (not in the environment, install it
-  on demand)
-
-- [Jupyter lab](https://jupyterlab.readthedocs.io/en/stable/#):
-
-  ```bash
-  pixi run jupyter lab
-  ```
-
-## Notes requirements
-
-Currently, the mandatory requirements are:
-
-- [Numpy](http://www.numpy.org)
-- [Matplotlib](http://matplotlib.org)
-- [SciPy](https://scipy.org/)
-- [SILX](https://github.com/silx-kit/silx)
-- [Larch](https://github.com/xraypy/xraylarch)
-- [XrayLib](https://github.com/tschoonj/xraylib/wiki)
-
-Nevertheless, other libraries are required to fully run all the scripts:
-
-- [PyMca](https://github.com/vasole/pymca)
-- [SHADOW3](https://forge.epn-campus.eu/projects/shadow3)
-- [OASYS](https://github.com/oasys-kit/OASYS1)
-- [XOP](http://ftp.esrf.eu/pub/scisoft/xop2.3/)
-- [XRT](https://github.com/kklmn/xrt)
-
-# Usage
-
-Full documentation will reside in the `docs` directory at a certain
-point. Meanwhile, the best is to read directly the `__doc__` strings
-in the source code. The Python files sometimes have a test/example
-included in the `__main__` block or referring to the `examples`
-directory where each script has its own examples/tests. Unit tests are
-in progress and will reside in `sloth.test`.
-
-The functionality of the scripts can be easily converted to
-[Larch](https://github.com/xraypy/xraylarch) plugins in order to have access
-via the Domain Specific Language (DSL) of Larch. If you need it, just drop me a
-line! Some functions are already exposed to Larch. To load the plugins into
-Larch is described
-[here](http://xraypy.github.io/xraylarch/devel/index.html#plugins).
+```{note}
+The environment is for Linux (`linux-64`). Under Microsoft Windows, use the
+[Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install)
+with Debian or Ubuntu.
+```

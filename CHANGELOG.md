@@ -42,6 +42,11 @@ stays installable.
   - Documentation in Markdown only: `README.rst` and the Sphinx pages (`docs/source`)
     converted to Markdown (MyST); docstrings stay in reStructuredText. The changelog
     is now included in the documentation.
+  - Documentation reduced to the current content: home page following the README,
+    installation of the development environment only, personal Git notes, changelog
+    and the automatically generated reference. Removed the notes on the data model
+    (deprecated) and the old setup notes of a virtual machine. README: removed the
+    link to the old documentation backup, no longer online.
   - `docs/build_docs.py` (task `pixi run -e docs build-docs`): build the documentation
     locally, `--open` opens it in the browser, `--clean` rebuilds from scratch.
   - README: sloth described as an archive of ideas and old projects moved to

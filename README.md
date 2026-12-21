@@ -54,7 +54,6 @@ pixi shell         # activate it
 ## Resources
 
 - **Documentation**: https://xraysloth.readthedocs.io [![Documentation Status](https://readthedocs.org/projects/xraysloth/badge/?version=latest)](https://xraysloth.readthedocs.io/en/latest/?badge=latest)
-- Documentation (*backup*): http://mauro.rovezzi.net/xraysloth
 - Tests: [![Tests status](https://github.com/maurov/xraysloth/actions/workflows/test-ubuntu.yml/badge.svg?branch=master)](https://github.com/maurov/xraysloth/actions/workflows/test-ubuntu.yml)
 - Citation: [![Citation DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.821221.svg)](https://doi.org/10.5281/zenodo.821221)
 - License: [![License](https://img.shields.io/github/license/maurov/xraysloth.svg)](https://github.com/maurov/xraysloth/blob/master/LICENSE.txt)
